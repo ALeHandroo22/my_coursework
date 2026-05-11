@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Charge</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: #f1f5f9;
+        }
+
+        /* HEADER */
+
+        header{
+            background: white;
+            padding: 20px 40px;
+            border-bottom: 1px solid #dbeafe;
+        }
+
+        .header-container{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo{
+            font-size: 32px;
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .register-link{
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+        }
+
+        .gradient{
+            height: 8px;
+            background: linear-gradient(
+                90deg,
+                #84cc16,
+                #22c55e,
+                #2563eb
+            );
+        }
+
+        /* MAIN */
+
+        main{
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .container{
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 40px;
+        }
+
+        /* FORM */
+
+        .form-card{
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+        }
+
+        h1{
+            margin-bottom: 30px;
+            color: #0f172a;
+        }
+
+        .input-group{
+            margin-bottom: 25px;
+        }
+
+        label{
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        input,
+        select{
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        .time-row{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .search-btn{
+            width: 100%;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .search-btn:hover{
+            background: #1d4ed8;
+        }
+
+        .book-btn{
+            width: 100%;
+            padding: 16px;
+            background: #15803d;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .book-btn:hover{
+            background: #166534;
+        }
+
+        /* STATION CARD */
+
+        .station-card{
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            height: fit-content;
+        }
+
+        .station-card h2{
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .station-info{
+            margin-bottom: 18px;
+        }
+
+        .station-info span{
+            font-weight: bold;
+        }
+
+        footer{
+            margin-top: 60px;
+            background: #84cc16;
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        @media(max-width: 900px){
+
+            .container{
+                grid-template-columns: 1fr;
+            }
+
+            .time-row{
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="header-container">
+
+            <div class="logo">
+                EV CHARGE
+            </div>
+
+            <a href="#" class="register-link">
+                Регистрация
+            </a>
+
+        </div>
+
+    </header>
+
+    <div class="gradient"></div>
+
+    <!-- MAIN -->
+
+    <main>
+
+        <div class="container">
+
+            <!-- LEFT -->
+
+            <div class="form-card">
+
+                <h1>
+                    Бронирование станции
+                </h1>
+
+                <!-- CONNECTOR -->
+                <form action="POST" id="search_form">
+                <div class="input-group">
+
+                    <label>
+                        Тип разъема
+                    </label>
+
+                    <select id="connector_type" name="connector_type">
+
+                        
+
+                    </select>
+
+                </div>
+
+                <!-- DATE -->
+
+                <div class="input-group">
+
+                    <label>
+                        Дата
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                    >
+
+                </div>
+
+                <!-- TIME -->
+
+                <div class="time-row">
+
+                    <div class="input-group">
+
+                        <label>
+                            Начало времени
+                        </label>
+
+                        <input
+                            type="time"
+                            id="start_time"
+                            name="start_time"
+                        >
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>
+                            Конец времени
+                        </label>
+
+                        <input
+                            type="time"
+                            id="end_time"
+                            name="end_time"
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- SEARCH -->
+
+                <button class="search-btn">
+
+                    Найти станции
+
+                </button>
+               </form>
+                <!-- STATION -->
+
+                <div class="input-group" style="margin-top:30px;">
+
+                    <label>
+                        Станция
+                    </label>
+
+                    <select id="station_id" name="station_id">
+
+                        
+
+                    </select>
+
+                </div>
+                
+                <!-- BOOK -->
+
+                <button class="book-btn">
+
+                    Забронировать
+
+                </button>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="station-card">
+
+                <h2>
+                    Информация о станции
+                </h2>
+
+                <div class="station-info">
+                    <span>Название:</span>
+                    <p id="station_name" style="display: inline;"></p>
+                   
+                </div>
+
+                <div class="station-info">
+                    <span>Адрес:</span>
+                    <p id="station_address" style="display: inline;"></p>
+                </div>
+
+                <div class="station-info">
+                    <span>Разъем:</span>
+                    <p id="station_connector" style="display: inline;"></p>
+                </div>
+
+                <div class="station-info">
+                    <span>Мощность:</span>
+                    <p id="station_power" style="display: inline;"></p>
+                </div>
+
+                <div class="station-info">
+                    <span>Цена:</span>
+                    12 ₽/кВт·ч
+                </div>
+
+                <div class="station-info">
+                    <span>Статус:</span>
+                    working
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        EV CHARGE © 2026
+
+    </footer>
+<script src="./index.js"></script>
+</body>
+</html>
